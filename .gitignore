@@ -1,0 +1,15 @@
+.idea/
+*.iml
+out/
+target/
+build/
+.gradle/
+.vscode/*
+!.vscode/extensions.json
+node_modules/
+dist/
+.expo/
+.env
+.DS_Store
+Thumbs.db
+*.log

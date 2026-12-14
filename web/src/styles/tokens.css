@@ -1,0 +1,23 @@
+:root {
+  --bg: #f8f3ed;
+  --surface: #ffffff;
+  --surface-soft: #faf7f3;
+  --border: #e8ddd0;
+  --primary: #aa896c;
+  --primary-dark: #785c45;
+  --primary-icon: #947456;
+  --nav-active: #ede2d7;
+  --text: #29231f;
+  --text-muted: #8b8178;
+  --text-placeholder: #989797;
+  --accent: #7f3401;
+  --success-bg: #b6fcb3;
+  --warning-bg: #fbc997;
+  --danger: #e00d0d;
+
+  --radius-md: 16px;
+  --radius-xl: 36px;
+
+  --font-main: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Instrument Sans', 'Inter', sans-serif;
+}

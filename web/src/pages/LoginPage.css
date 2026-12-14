@@ -1,0 +1,80 @@
+.login-page {
+  min-height: 100vh;
+  padding: 32px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary-dark);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.login-card {
+  margin: auto;
+  width: min(580px, 100%);
+  padding: 48px 56px 40px;
+  background: var(--surface);
+  border: 1px solid #e9dfd5;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-icon { color: var(--primary-icon); }
+
+.login-card h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.login-subtitle {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: #85786c;
+  text-align: center;
+}
+
+.login-error {
+  align-self: center;
+  text-align: center;
+  margin: 0;
+  color: var(--danger);
+  font-family: var(--font-heading);
+  font-size: 16px;
+}
+
+.login-actions {
+  align-self: flex-end;
+  margin-top: 16px;
+}
+
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field .field {
+  padding-right: 56px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 4px;
+  background: none;
+  border: none;
+  color: var(--primary-icon);
+  cursor: pointer;
+}

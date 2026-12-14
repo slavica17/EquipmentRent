@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "passwordHash": "$2a$12$wBKW619yf30ChYE/Oh/jjuY18pqN.iw6I2mRx6CPZde0xtsarzdEm",
+        "firstName": "Admin",
+        "lastName": "Sistema",
+        "phone": "060-000-000",
+        "email": "admin@fakultet.rs",
+        "role": "ADMIN"
+    },
+    {
+        "id": 2,
+        "username": "korisnik",
+        "passwordHash": "$2a$12$1WxasmzuCTEYGEo1ih1ob.FOcWy.oYz1UIb7JHGQ.YPdxZ44uP61W",
+        "firstName": "Petar",
+        "lastName": "Petrović",
+        "phone": "063-758-986",
+        "email": "pera@gmail.com",
+        "role": "USER"
+    }
+]

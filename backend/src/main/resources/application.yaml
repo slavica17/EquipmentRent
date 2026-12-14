@@ -1,0 +1,11 @@
+ktor:
+  deployment:
+    port: 8080
+  application:
+    modules:
+      - com.pki.ApplicationKt.module
+
+pki:
+  dataDir: data
+  jwt:
+    secret: "pki-projekat-etf-master-studije-2026-2027"

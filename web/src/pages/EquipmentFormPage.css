@@ -1,0 +1,115 @@
+.form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.form-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.back-button {
+  display: flex;
+  padding: 6px;
+  border: none;
+  background: none;
+  color: var(--primary-icon);
+  cursor: pointer;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  color: #51453d;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.field--textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 14px 20px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.photo-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--primary-icon);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.photo-box--error {
+  border-color: var(--danger);
+}
+
+.photo-box img {
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.photo-note {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.form-banner {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--danger);
+  text-align: center;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-outline {
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  color: #523318;
+}
+
+.btn-outline:hover {
+  background: var(--surface-soft);
+}

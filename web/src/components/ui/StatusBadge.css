@@ -1,0 +1,13 @@
+.badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  color: #111;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge--available { background: var(--success-bg); }
+.badge--maintenance { background: var(--warning-bg); }
+.badge--disabled { background: #e4dcd3; }

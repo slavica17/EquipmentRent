@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "name": "Kamera Canon",
+        "type": "Kamera",
+        "description": "Kompaktna kamera za snimanje fotografija i video materijala.",
+        "pricePerHour": 500.0,
+        "photo": "equipment/canon.png",
+        "status": "AVAILABLE"
+    },
+    {
+        "id": 2,
+        "name": "Laptop Lenovo",
+        "type": "Laptop",
+        "description": "Laptop za rad na projektima i prezentacijama.",
+        "pricePerHour": 300.0,
+        "photo": "equipment/lenovo.png",
+        "status": "AVAILABLE"
+    },
+    {
+        "id": 3,
+        "name": "Arduino pločica",
+        "type": "Pločica",
+        "description": "Arduino Uno razvojna pločica za laboratorijske vežbe.",
+        "pricePerHour": 200.0,
+        "photo": "equipment/arduino.png",
+        "status": "MAINTENANCE"
+    },
+    {
+        "id": 4,
+        "name": "Mikrofon",
+        "type": "Mikrofon",
+        "description": "Mikrofon za PC i laptop.",
+        "pricePerHour": 400.0,
+        "photo": "equipment/0e5a0cab-8f1f-4d77-b1f6-8af35643b1bc.webp",
+        "status": "AVAILABLE"
+    }
+]

@@ -1,0 +1,171 @@
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.cal-month {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 42px;
+  padding: 0 12px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cal-month button {
+  display: flex;
+  padding: 2px;
+  border: none;
+  background: none;
+  color: var(--primary-icon);
+  cursor: pointer;
+}
+
+.cal-select {
+  height: 42px;
+  padding: 0 14px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 14px;
+}
+
+.cal-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 64px);
+  gap: 8px;
+}
+
+.cal-weekday {
+  padding-bottom: 6px;
+  text-align: center;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cal-day {
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cal-day:hover {
+  background: var(--nav-active);
+}
+
+.cal-day--marked {
+  background: #e1ceb6;
+}
+
+.cal-day--selected,
+.cal-day--selected:hover {
+  background: #f1ca97;
+}
+
+.cal-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.cal-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.cal-dot--selected {
+  background: #f1ca97;
+}
+
+.cal-dot--marked {
+  background: #e1ceb6;
+}
+
+.cal-day-title {
+  margin: 28px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cal-reservations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal-reservation {
+  padding: 12px 18px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+}
+
+.cal-reservation-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary-icon);
+}
+
+.cal-reservation-name {
+  flex: 1;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.cal-reservation-status {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cal-reservation-user {
+  margin: 2px 0 2px 28px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.cal-reservation-time {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.cal-message {
+  color: var(--text-muted);
+  font-size: 14px;
+}

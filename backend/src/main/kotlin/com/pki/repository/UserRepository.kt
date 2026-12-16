@@ -1,5 +1,6 @@
 package com.pki.repository
 
+import com.pki.errors.NotFoundException
 import com.pki.model.Role
 import com.pki.model.User
 import com.pki.security.PasswordHasher
@@ -45,4 +46,11 @@ class UserRepository(dataDir: Path) {
             role = Role.USER,
         ),
     )
+
+    /** Menja jednog korisnika. [transform] dobija staru verziju i vraća novu. */
+    suspend fun update(id: Int, transform: (User) -> User): User = store.modify { list ->
+        val old = list.find { it.id == id } ?: throw NotFoundException("Korisnik ne postoji.")
+        val updated = transform(old)
+        list.map { if (it.id == id) updated else it } to updated
+    }
 }

@@ -1,0 +1,196 @@
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--primary);
+  border-radius: 18px;
+}
+
+.profile-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid var(--primary);
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--nav-active);
+  color: var(--primary-icon);
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.profile-role {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.profile-section {
+  margin: 20px 0 14px;
+  color: var(--primary-dark);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.profile-card-title {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.profile-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-label {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.profile-card--password {
+  gap: 14px;
+}
+
+.profile-card--password .profile-label {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 230px;
+}
+
+.profile-input {
+  height: 40px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-main);
+  font-size: 15px;
+  outline: none;
+}
+
+.profile-input:focus {
+  border-color: var(--primary-dark);
+}
+
+.profile-input--error {
+  border-color: #fb0000;
+}
+
+/* Polja za lozinku */
+.pw-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  border-radius: 10px;
+}
+
+/* Mora posle .pw-field, inače ga ono prebriše */
+.pw-field.pw-field--error {
+  border-color: #fb0000;
+}
+
+.pw-lock {
+  flex-shrink: 0;
+  color: var(--primary-icon);
+}
+
+.pw-field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+}
+
+.pw-field button {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--primary-icon);
+  cursor: pointer;
+}
+
+/* Poruke */
+.profile-error {
+  margin: 0;
+  color: #f76161;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.profile-error--center {
+  text-align: center;
+}
+
+.profile-alert {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #f76161;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.profile-ok {
+  margin: 8px 0 0;
+  text-align: center;
+  color: #2e9b2a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.profile-submit {
+  align-self: center;
+  margin-top: 22px;
+  min-width: 150px;
+  height: 42px;
+}
+
+.profile-message {
+  color: var(--text-muted);
+}

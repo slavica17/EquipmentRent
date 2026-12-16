@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "userId": 2,
+        "reservationId": 1,
+        "equipmentId": 1,
+        "description": "Kamera se ne uključuje, iako je baterija puna.",
+        "photo": "issues/battery.png",
+        "createdAt": "2026-12-15T22:13:49.201253900Z",
+        "status": "PROCESSED",
+        "decision": "NO_CHANGE",
+        "processedAt": "2026-12-16T23:18:43.183250800Z"
+    },
+    {
+        "id": 2,
+        "userId": 2,
+        "reservationId": 2,
+        "equipmentId": 2,
+        "description": "Ne radi kamera na laptopu.",
+        "photo": "issues/battery.png",
+        "createdAt": "2026-12-16T22:58:49.201253900Z",
+        "status": "PROCESSED",
+        "decision": "NO_CHANGE",
+        "processedAt": "2026-12-16T23:08:49.201253900Z"
+    }
+]

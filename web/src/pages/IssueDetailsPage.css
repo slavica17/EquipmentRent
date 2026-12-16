@@ -1,0 +1,154 @@
+.idetails-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.idetails-title {
+  flex: 1;
+  margin: 0;
+}
+
+.idetails-back {
+  display: flex;
+  color: var(--primary-icon);
+}
+
+.idetails-back:hover {
+  color: var(--primary-dark);
+}
+
+.idetails-status {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.idetails-status--new {
+  color: #f53b3b;
+}
+
+.idetails-status--done {
+  color: #328803;
+}
+
+.idetails-top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.idetails-card {
+  padding: 20px 24px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--primary);
+  border-radius: 18px;
+}
+
+.idetails-info-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.idetails-info-head img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid var(--primary-dark);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.idetails-equipment {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.idetails-meta {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.idetails-description {
+  margin: 20px 0 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.idetails-card-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.idetails-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.idetails-radio input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-dark);
+}
+
+.idetails-save {
+  display: block;
+  margin: 14px 0 0 auto;
+  min-width: 100px;
+  height: 40px;
+}
+
+.idetails-error {
+  margin: 8px 0 0;
+  color: #f76161;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.idetails-ok {
+  margin: 8px 0 0;
+  color: #328803;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.idetails-photos {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+}
+
+.idetails-photos-col--right {
+  padding-left: 24px;
+  border-left: 1.5px solid var(--primary);
+}
+
+.idetails-photos-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.idetails-photos-row img {
+  display: block;
+  width: 130px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.idetails-muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}

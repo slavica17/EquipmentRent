@@ -5,6 +5,12 @@ import LoginPage from './pages/LoginPage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import EquipmentPage from './pages/EquipmentPage'
 import EquipmentFormPage from './pages/EquipmentFormPage'
+import RentalsPage from './pages/RentalsPage'
+import RentalDetailsPage from './pages/RentalDetailsPage'
+import CalendarPage from './pages/CalendarPage'
+import ProfilePage from './pages/ProfilePage'
+import IssuesPage from './pages/IssuesPage'
+import IssueDetailsPage from './pages/IssueDetailsPage'
 
 export default function App() {
   return (
@@ -15,10 +21,12 @@ export default function App() {
         <Route path="/oprema" element={<EquipmentPage />} />
         <Route path="/oprema/dodaj" element={<EquipmentFormPage />} />
         <Route path="/oprema/:id/izmena" element={<EquipmentFormPage />} />
-        <Route path="/iznajmljivanje" element={<PlaceholderPage title="Sva iznajmljivanja" />} />
-        <Route path="/kalendar" element={<PlaceholderPage title="Kalendar rezervacija" />} />
-        <Route path="/problemi" element={<PlaceholderPage title="Prijavljeni problemi" />} />
-        <Route path="/profil" element={<PlaceholderPage title="Moj profil" />} />
+        <Route path="/iznajmljivanje" element={<RentalsPage />} />
+        <Route path="/iznajmljivanje/:id" element={<RentalDetailsPage />} />
+        <Route path="/kalendar" element={<CalendarPage />} />
+        <Route path="/problemi" element={<IssuesPage />} />
+        <Route path="/problemi/:id" element={<IssueDetailsPage />} />
+        <Route path="/profil" element={<ProfilePage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

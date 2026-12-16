@@ -1,7 +1,7 @@
 .form-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 28px;
 }
 
@@ -13,17 +13,24 @@
 
 .back-button {
   display: flex;
-  padding: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
   border: none;
   background: none;
   color: var(--primary-icon);
   cursor: pointer;
 }
 
+.back-button:hover {
+  color: var(--primary-dark);
+}
+
+/* Mreža polja: dve kolone */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px 28px;
+  gap: 22px 32px;
 }
 
 .form-field {
@@ -49,20 +56,27 @@
   font-size: 14px;
 }
 
+.form-grid .field {
+  height: 52px;
+  font-size: 15px;
+}
+
 .field--textarea {
-  height: auto;
-  min-height: 120px;
+  height: auto !important;
+  min-height: 110px;
   padding: 14px 20px;
   line-height: 1.4;
   resize: vertical;
 }
 
+/* Fotografija: prazan okvir sa ikonicom ili mala sličica */
 .photo-box {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 150px;
+  width: 100%;
+  height: 140px;
   background: var(--surface-soft);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
@@ -71,13 +85,20 @@
   overflow: hidden;
 }
 
+.photo-box--filled {
+  width: 180px;
+  height: 140px;
+  background: #fff;
+  border-radius: 22px;
+}
+
 .photo-box--error {
   border-color: var(--danger);
 }
 
 .photo-box img {
+  width: 100%;
   height: 100%;
-  max-width: 100%;
   object-fit: contain;
 }
 
@@ -96,20 +117,27 @@
   text-align: center;
 }
 
+/* Dugmad u dnu desno */
 .form-actions {
   grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
-.btn-outline {
+.form-actions .btn {
+  height: 44px;
+  padding: 0 28px;
+  font-size: 15px;
+}
+
+.btn.btn-outline {
   background: #fff;
   border: 1.5px solid var(--primary);
   color: #523318;
 }
 
-.btn-outline:hover {
+.btn.btn-outline:hover {
   background: var(--surface-soft);
 }

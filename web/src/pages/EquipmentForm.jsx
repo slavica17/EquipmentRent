@@ -143,7 +143,7 @@ export default function EquipmentForm({ title, initial, onSubmit }) {
         </FormField>
 
         <FormField label="Fotografija opreme" required error={errors.photo} className="form-field--full">
-          <span className={`photo-box ${errors.photo ? 'photo-box--error' : ''}`}>
+          <span className={`photo-box ${photo ? 'photo-box--filled' : ''} ${errors.photo ? 'photo-box--error' : ''}`}>
             {photo ? <img src={photo.url} alt="Pregled fotografije" /> : <ImagePlus size={44} />}
             {uploading && <span className="photo-note">Otpremanje...</span>}
           </span>

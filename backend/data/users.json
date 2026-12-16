@@ -4,7 +4,7 @@
         "username": "admin",
         "passwordHash": "$2a$12$wBKW619yf30ChYE/Oh/jjuY18pqN.iw6I2mRx6CPZde0xtsarzdEm",
         "firstName": "Admin",
-        "lastName": "Sistema",
+        "lastName": "Admin",
         "phone": "060-000-000",
         "email": "admin@fakultet.rs",
         "role": "ADMIN"

@@ -31,4 +31,22 @@ data class LoginResponse(val token: String, val user: UserDto)
 @Serializable
 data class ErrorResponse(val message: String)
 
+@Serializable
+data class UpdateProfileRequest(
+    val firstName: String,
+    val lastName: String,
+    val phone: String,
+    val email: String,
+)
+
+@Serializable
+data class ChangePasswordRequest(
+    val currentPassword: String,
+    val newPassword: String,
+    val confirmPassword: String,
+)
+
+@Serializable
+data class MessageResponse(val message: String)
+
 fun User.toDto() = UserDto(id, username, firstName, lastName, phone, email, role)

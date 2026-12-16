@@ -9,10 +9,14 @@ import com.pki.model.Equipment
 import com.pki.model.EquipmentStatus
 import com.pki.repository.EquipmentRepository
 import kotlin.math.round
+import com.pki.errors.ConflictException
+import com.pki.model.ReservationStatus
+import com.pki.repository.ReservationRepository
 
 class EquipmentService(
     private val repository: EquipmentRepository,
     private val photos: PhotoService,
+    private val reservations: ReservationRepository,
 ) {
     companion object {
         val TYPES = listOf("Kamera", "Laptop", "Mikrofon", "Pločica", "Ostalo")
@@ -35,7 +39,19 @@ class EquipmentService(
 
     suspend fun update(id: Int, request: EquipmentRequest): EquipmentDto {
         validate(request)
-        return repository.update(id) { old -> request.toEquipment(old.id) }.toDto()
+        val old = repository.findById(id) ?: throw NotFoundException("Oprema ne postoji.")
+
+        // Status se ne sme menjati dok je oprema trenutno iznajmljena
+        if (old.status != request.status) {
+            val rented = reservations.findAll().any {
+                it.equipmentId == id && it.status == ReservationStatus.ACTIVE
+            }
+            if (rented) {
+                throw ConflictException("Oprema je trenutno iznajmljena, pa se njen status ne može promeniti.")
+            }
+        }
+
+        return repository.update(id) { current -> request.toEquipment(current.id) }.toDto()
     }
 
     private fun validate(request: EquipmentRequest) {

@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "userId": 2,
+        "equipmentId": 1,
+        "startAt": "2026-12-15T11:00:00Z",
+        "endAt": "2026-12-15T13:00:00Z",
+        "pricePerHour": 500.0,
+        "status": "FINISHED",
+        "pickedUpAt": "2026-12-15T11:00:00Z",
+        "returnedAt": "2026-12-15T13:00:00Z",
+        "returnPhotos": [
+            "returns/canon-1.png",
+            "returns/canon-2.png"
+        ],
+        "totalPrice": 1000.0
+    },
+    {
+        "id": 2,
+        "userId": 2,
+        "equipmentId": 2,
+        "startAt": "2026-12-16T12:30:00Z",
+        "endAt": "2026-12-16T14:00:00Z",
+        "pricePerHour": 300.0,
+        "status": "ACTIVE",
+        "pickedUpAt": "2026-12-16T12:30:00Z"
+    },
+    {
+        "id": 3,
+        "userId": 2,
+        "equipmentId": 1,
+        "startAt": "2026-12-17T13:00:00Z",
+        "endAt": "2026-12-17T15:00:00Z",
+        "pricePerHour": 500.0,
+        "status": "RESERVED"
+    }
+]

@@ -53,4 +53,15 @@ class UserRepository(dataDir: Path) {
         val updated = transform(old)
         list.map { if (it.id == id) updated else it } to updated
     }
+
+
+    /** Dodaje korisnika. [check] vidi celu listu i baca izuzetak ako treba odbiti upis. */
+    suspend fun add(
+        check: (List<User>) -> Unit,
+        build: (newId: Int) -> User,
+    ): User = store.modify { list ->
+        check(list)
+        val created = build((list.maxOfOrNull { it.id } ?: 0) + 1)
+        (list + created) to created
+    }
 }

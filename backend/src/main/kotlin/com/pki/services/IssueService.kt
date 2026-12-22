@@ -14,12 +14,15 @@ import com.pki.repository.IssueRepository
 import com.pki.repository.ReservationRepository
 import com.pki.repository.UserRepository
 import java.time.Instant
+import com.pki.dto.IssueRequest
+import com.pki.errors.ValidationException
 
 class IssueService(
     private val issues: IssueRepository,
     private val reservations: ReservationRepository,
     private val equipment: EquipmentRepository,
     private val users: UserRepository,
+    private val photos: PhotoService,
     private val now: () -> Instant = { Instant.now() },
 ) {
 
@@ -32,6 +35,31 @@ class IssueService(
     suspend fun get(id: Int): IssueDto {
         val issue = issues.findById(id) ?: throw NotFoundException("Prijava ne postoji.")
         return toDto(issue) ?: throw NotFoundException("Oprema ne postoji.")
+    }
+
+    /** Korisnik prijavljuje problem. Dozvoljeno samo tokom svog aktivnog iznajmljivanja. */
+    suspend fun create(userId: Int, req: IssueRequest): IssueDto {
+        val description = req.description.trim()
+        if (description.isEmpty() || req.photo.isBlank())
+            throw ValidationException("Unesite obavezna polja.")
+        if (description.length > 300)
+            throw ValidationException("Opis može imati najviše 300 karaktera.")
+        if (!req.photo.startsWith("issues/") || !photos.exists(req.photo))
+            throw ValidationException("Fotografija nije pronađena. Otpremite je ponovo.")
+
+        val reservation = reservations.findById(req.reservationId)?.takeIf { it.userId == userId }
+            ?: throw NotFoundException("Rezervacija ne postoji.")
+        if (reservation.status != ReservationStatus.ACTIVE)
+            throw ConflictException("Problem se može prijaviti samo tokom aktivnog iznajmljivanja.")
+
+        val created = issues.add { id ->
+            Issue(
+                id = id, userId = userId,
+                reservationId = reservation.id, equipmentId = reservation.equipmentId,
+                description = description, photo = req.photo, createdAt = now(),
+            )
+        }
+        return toDto(created) ?: throw NotFoundException("Oprema ne postoji.")
     }
 
     /** Admin donosi odluku. Prijava postaje "Obrađena", a oprema po potrebi menja status. */

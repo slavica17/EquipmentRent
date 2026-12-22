@@ -11,11 +11,18 @@ import io.ktor.server.auth.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import com.pki.dto.RegisterRequest
+import io.ktor.http.HttpStatusCode
 
 fun Route.authRoutes(authService: AuthService, profileService: ProfileService) {
     post("/auth/login") {
         val request = call.receive<LoginRequest>()
         call.respond(authService.login(request))
+    }
+
+    post("/auth/register") {
+        val request = call.receive<RegisterRequest>()
+        call.respond(HttpStatusCode.Created, profileService.register(request))
     }
 
     authenticate("auth-jwt") {

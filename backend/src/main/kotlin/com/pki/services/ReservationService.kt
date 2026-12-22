@@ -25,6 +25,7 @@ class ReservationService(
     private val equipment: EquipmentRepository,
     private val users: UserRepository,
     private val photos: PhotoService,
+    private val notifications: NotificationService,
     private val now: () -> Instant = { Instant.now() },
 ) {
 
@@ -129,6 +130,11 @@ class ReservationService(
             },
             transform = { it.copy(status = ReservationStatus.ACTIVE, pickedUpAt = current) },
         )
+        notifications.create(
+            userId,
+            "Započeto iznajmljivanje: ${eq.name}.\nKonačan iznos za uplatu dobićete na kraju.",
+        )
+
         return toDto(updated, eq)
     }
 
@@ -160,6 +166,11 @@ class ReservationService(
                     totalPrice = priceFor(it, current),
                 )
             },
+        )
+        notifications.create(
+            userId,
+            "Iznajmljivanje završeno. Uspešno ste vratili opremu: ${eq.name}. " +
+                    "Ukupna cena ${formatMoney(updated.totalPrice ?: 0.0)}.",
         )
         return toDto(updated, eq)
     }

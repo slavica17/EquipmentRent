@@ -22,5 +22,14 @@
         "status": "PROCESSED",
         "decision": "NO_CHANGE",
         "processedAt": "2026-12-16T23:08:49.201253900Z"
+    },
+    {
+        "id": 3,
+        "userId": 2,
+        "reservationId": 2,
+        "equipmentId": 2,
+        "description": "Tastatura ne radi.",
+        "photo": "issues/50513634-2a0a-499f-bb18-33faaeff67e1.png",
+        "createdAt": "2026-12-22T13:05:21.057002100Z"
     }
 ]

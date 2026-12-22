@@ -23,6 +23,11 @@ class IssueRepository(dataDir: Path) {
     suspend fun findById(id: Int): Issue? =
         store.getAll().find { it.id == id }
 
+    suspend fun add(build: (newId: Int) -> Issue): Issue = store.modify { list ->
+        val created = build((list.maxOfOrNull { it.id } ?: 0) + 1)
+        (list + created) to created
+    }
+
     suspend fun update(id: Int, transform: (Issue) -> Issue): Issue = store.modify { list ->
         val old = list.find { it.id == id } ?: throw NotFoundException("Prijava ne postoji.")
         val updated = transform(old)

@@ -49,4 +49,14 @@ data class ChangePasswordRequest(
 @Serializable
 data class MessageResponse(val message: String)
 
+@Serializable
+data class RegisterRequest(
+    val firstName: String,
+    val lastName: String,
+    val email: String,
+    val phone: String,
+    val username: String,
+    val password: String,
+)
+
 fun User.toDto() = UserDto(id, username, firstName, lastName, phone, email, role)

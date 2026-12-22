@@ -21,3 +21,10 @@ data class IssueDto(
 
 @Serializable
 data class IssueDecisionRequest(val decision: IssueDecision)
+
+@Serializable
+data class IssueRequest(
+    val reservationId: Int,
+    val description: String,
+    val photo: String,       // putanja iz upload-a, npr. "issues/abc.png"
+)

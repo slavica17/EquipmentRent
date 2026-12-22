@@ -18,5 +18,15 @@
         "phone": "063-758-986",
         "email": "pera@gmail.com",
         "role": "USER"
+    },
+    {
+        "id": 3,
+        "username": "ana",
+        "passwordHash": "$2a$12$kpNZPLBpTuRyoPzD1Qayg.MPMNvBAD/SQSBCtzgN2NdXbAaeQq9qy",
+        "firstName": "Ana",
+        "lastName": "Perić",
+        "phone": "064-123-456",
+        "email": "ana@gmail.com",
+        "role": "USER"
     }
 ]

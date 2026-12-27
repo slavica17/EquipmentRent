@@ -176,12 +176,12 @@ class ReservationService(
     }
 
     /**
-     * Cena = minuti / 60 * cena po satu. Računa se od početka termina do kraja termina,
-     * a ako se oprema vrati kasnije, do trenutka vraćanja.
+     * Cena = minuti / 60 * cena po satu.
+     * Računa se stvarno vreme korišćenja: od preuzimanja do vraćanja.
      */
     private fun priceFor(r: Reservation, until: Instant): Double {
-        val end = if (until.isAfter(r.endAt)) until else r.endAt
-        val minutes = Duration.between(r.startAt, end).toMinutes()
+        val from = r.pickedUpAt ?: r.startAt
+        val minutes = Duration.between(from, until).toMinutes().coerceAtLeast(0)
         return Math.round(minutes / 60.0 * r.pricePerHour * 100) / 100.0
     }
 

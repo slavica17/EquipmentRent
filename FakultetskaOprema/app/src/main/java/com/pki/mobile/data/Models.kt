@@ -28,3 +28,18 @@ data class Reservation(
     val returnPhotoUrls: List<String>,
     val totalPrice: Double?,
 )
+
+data class AppNotification(
+    val id: Int,
+    val message: String,
+    val createdAt: java.time.Instant,
+    val read: Boolean,
+)
+
+data class User(
+    val username: String,
+    val firstName: String,
+    val lastName: String,
+    val phone: String,
+    val email: String,
+)

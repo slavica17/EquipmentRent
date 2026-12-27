@@ -33,5 +33,14 @@
         "endAt": "2026-12-17T15:00:00Z",
         "pricePerHour": 500.0,
         "status": "RESERVED"
+    },
+    {
+        "id": 4,
+        "userId": 4,
+        "equipmentId": 1,
+        "startAt": "2026-12-27T18:00:00Z",
+        "endAt": "2026-12-27T20:00:00Z",
+        "pricePerHour": 500.0,
+        "status": "RESERVED"
     }
 ]

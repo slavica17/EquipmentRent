@@ -13,7 +13,7 @@ class ApiException(message: String, val code: Int = 0) : Exception(message)
 
 object Api {
     // 10.0.2.2 je tvoj računar, gledano iz emulatora
-    const val BASE_URL = "http://10.0.2.2:8080"
+    const val BASE_URL = "http://127.0.0.1:8080"
 
     var token: String? = null
 
@@ -71,6 +71,7 @@ object Api {
                 }
                 text
             } catch (e: IOException) {
+                android.util.Log.e("PKI", "Greska: $BASE_URL$path", e)
                 throw ApiException("Nema veze sa serverom.")
             }
         }
@@ -153,6 +154,50 @@ object Api {
         val body = JSONObject().put("reservationId", reservationId)
             .put("description", description).put("photo", photo)
         request("POST", "/api/issues", body)
+    }
+
+    suspend fun notifications(): List<AppNotification> {
+        val array = org.json.JSONArray(request("GET", "/api/notifications"))
+        return (0 until array.length()).map {
+            val o = array.getJSONObject(it)
+            AppNotification(
+                o.getInt("id"),
+                o.getString("message"),
+                java.time.Instant.parse(o.getString("createdAt")),
+                o.getBoolean("read"),
+            )
+        }
+    }
+
+    suspend fun markRead(id: Int) {
+        request("POST", "/api/notifications/$id/read")
+    }
+
+    private fun userOf(o: JSONObject) = User(
+        o.getString("username"),
+        o.getString("firstName"),
+        o.getString("lastName"),
+        o.getString("phone"),
+        o.getString("email"),
+    )
+
+    suspend fun me(): User = userOf(JSONObject(request("GET", "/api/me")))
+
+    suspend fun updateProfile(firstName: String, lastName: String, phone: String, email: String): User {
+        val body = JSONObject()
+            .put("firstName", firstName)
+            .put("lastName", lastName)
+            .put("phone", phone)
+            .put("email", email)
+        return userOf(JSONObject(request("PUT", "/api/me/profile", body)))
+    }
+
+    suspend fun changePassword(current: String, new: String, confirm: String) {
+        val body = JSONObject()
+            .put("currentPassword", current)
+            .put("newPassword", new)
+            .put("confirmPassword", confirm)
+        request("POST", "/api/me/password", body)
     }
 
 }

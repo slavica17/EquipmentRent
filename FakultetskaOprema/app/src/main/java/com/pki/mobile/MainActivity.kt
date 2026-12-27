@@ -104,9 +104,12 @@ class MainActivity : ComponentActivity() {
                                 onDone = { screen = "reservations" },
                             )
                             "issue" -> com.pki.mobile.ui.screens.IssueScreen(reservationId, onBack = { screen = "active" })
-                            "history" -> CenterTxt("Ovde će biti istorija", 400)
-                            "notifications" -> CenterTxt("Ovde će biti obaveštenja", 400)
-                            "profile" -> CenterTxt("Ovde će biti profil", 400)
+                            "history" -> com.pki.mobile.ui.screens.HistoryScreen(
+                                onBack = { screen = "reservations" },
+                                onExpired = { reservationId = it; screen = "reservation" },
+                            )
+                            "notifications" -> com.pki.mobile.ui.screens.NotificationsScreen()
+                            "profile" -> com.pki.mobile.ui.screens.ProfileScreen(onSaved = { screen = "catalog" })
                         }
 
                         // donja traka se ne vidi na prijavi i registraciji

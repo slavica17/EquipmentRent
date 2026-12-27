@@ -1,14 +1,17 @@
 package com.pki.mobile.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,9 +19,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -28,12 +33,6 @@ import com.pki.mobile.data.ApiException
 import com.pki.mobile.ui.components.*
 import com.pki.mobile.ui.theme.C
 import kotlinx.coroutines.launch
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.text.input.KeyboardType
 
 @Composable
 fun LoginScreen(onLoggedIn: () -> Unit, onRegister: () -> Unit) {
@@ -92,8 +91,8 @@ fun RegisterScreen(onBack: () -> Unit) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    var done by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val bad = error != null
 
     // skrol da tastatura ne sakrije donja polja
@@ -120,18 +119,16 @@ fun RegisterScreen(onBack: () -> Unit) {
                 error = bad, password = true)
 
             error?.let { CenterTxt(it, 669, 14, C.Red) }
-            if (done) CenterTxt("Nalog je kreiran.", 669, 15, C.Green)
 
-            PillButton(if (done) "Na prijavu" else "Registruj se", 61, 698, 295, 35, textSize = 20) {
-                if (done) {
-                    onBack()
-                } else if (listOf(firstName, lastName, email, phone, username, password).any { it.isBlank() }) {
+            PillButton("Registruj se", 61, 698, 295, 35, textSize = 20) {
+                if (listOf(firstName, lastName, email, phone, username, password).any { it.isBlank() }) {
                     error = "Morate uneti obavezna polja."
                 } else {
                     scope.launch {
                         try {
                             Api.register(firstName, lastName, email, phone, username, password)
-                            done = true
+                            Toast.makeText(context, "Nalog je kreiran. Prijavite se.", Toast.LENGTH_LONG).show()
+                            onBack()
                         } catch (e: ApiException) {
                             error = e.message
                         }

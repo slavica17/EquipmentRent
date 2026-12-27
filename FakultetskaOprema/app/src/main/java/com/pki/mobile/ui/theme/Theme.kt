@@ -1,58 +1,48 @@
 package com.pki.mobile.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import com.pki.mobile.R
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+// Boje iz Figme
+object C {
+    val Bg = Color(0xFFF8F3ED)
+    val White = Color(0xFFFFFFFF)
+    val Field = Color(0xFFFAF7F3)
+    val Border = Color(0xFFE8DDD0)
+    val Button = Color(0xFFAA896C)
+    val Brown = Color(0xFF76583F)
+    val Dark = Color(0xFF29231F)
+    val Muted = Color(0xFF8B8178)
+    val Circle = Color(0xFFF0E5D9)
+    val Panel = Color(0xFFF6EAE0)
+    val Red = Color(0xFFE71111)
+    val RedBorder = Color(0xFFFF0808)
+    val Green = Color(0xFF429218)
+    val Orange = Color(0xFFCD5201)
+    val Info = Color(0xFFE36C02)
+    val Expired = Color(0xFF4C4C4E)
+    val Arrow = Color(0xFF746B5D)
+}
+
+val Inter = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_medium, FontWeight.Medium),
+    Font(R.font.inter_semibold, FontWeight.SemiBold),
+    Font(R.font.inter_bold, FontWeight.Bold),
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+val InstrumentSans = FontFamily(Font(R.font.instrument_sans_bold, FontWeight.Bold))
 
 @Composable
-fun FakultetskaOpremaTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun FakultetskaOpremaTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
+        colorScheme = lightColorScheme(primary = C.Button, background = C.Bg, surface = C.White),
+        content = content,
     )
 }
